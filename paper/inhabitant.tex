@@ -1,0 +1,168 @@
+\section{A world that tells its inhabitant the halting set}\label{sec:inhabitant}
+
+Theorem~\ref{thmG} needs a fresh stationary machine for each sample. This section shows that fresh samples are not necessary in all worlds: the law of the matter around one inhabitant can do the same work.
+
+\subsection{Inhabitants, centered laws and an exact test}\label{sec:reports}
+
+A record is a finite distinguishable physical pattern, possibly a sequence of them. A birth, an address, a question, a stopping indication and a decoding are part of the account and must be recognizable from finite contacts when used. An inhabitant is any finite arrangement that makes records; a family of demands uses one finite prescription, with more space and time for larger demands and finite resources in each completed report. Fix $x\in[0,1]$ independently of the draw of a history. The demand is Definition~\ref{def:establish}, under a \emph{centered law}: a probability distribution over histories together with which inhabitant and starting event are followed, including the observer's origin, motion, coins and stopping. Autonomous labelled reports may be used instead, taking the first completion of the requested kind after birth. A real encoded by freshly tossed fair bits is almost surely noncomputable and can simply be copied; labelling every program a nonhalter until it halts makes each displayed bit settle. Both answer different questions.
+
+\begin{prop}[Exact test without repetition]\label{prop:exacttest}
+For a specified repertoire of reports, consider the uniformly obtainable sequences of almost surely terminating rational reports $Y_n$, clipped to $[0,1]$, with marginal laws $P_n$, that satisfy
+\[
+ \int|u-v|\,dP_n(u)\,dP_{n+1}(v)\le2^{-n},\qquad n\ge1 .
+\]
+The obtainable reals are exactly the limits of the means of these sequences.
+\end{prop}
+
+\begin{proof}
+The means $m_n$ differ successively by at most $2^{-n}$, so they converge to some $x$. Jensen's inequality gives $\E|Y_n-m_{n+1}|\le2^{-n}$, hence $\E|Y_n-x|\le2^{1-n}$, and Markov's inequality gives a computable choice of $n$ for every demand. Conversely, request accuracy and risk both $2^{-n-3}$; the expected absolute error is at most $2^{-n-2}$, which gives the condition by the triangle inequality. The integral compares two laws; no observer draws twice.
+\end{proof}
+
+\subsection{The beginning theorem}
+
+Call the histories \emph{effective for records} if the probabilities of bounded finite tests are uniformly computable, or, for the majority lemma alone, if the probabilities of returning in a given open rational interval can be enumerated from below uniformly. This includes an effective local finite-alphabet world with a computable initial cylinder law, computably bounded causal cones and computable joint update probabilities on finite windows.
+
+\begin{lem}[Majority]\label{lem:majority}
+If histories are effective for records, a real tracked with uniform strict majority at each precision is computable.
+\end{lem}
+
+\begin{proof}
+For error $2^{-k}$ request error $d=2^{-k-3}$ and search in parallel for rational centres $c$ with a report in $(c-2d,c+2d)$ of probability above one half. One exists, and it meets the true $d$-neighbourhood, so $|c-x|<3d$. This is an interval version of the probabilistic computability argument \cite{dLMSS}. No time tail, complexity bound or proof of termination is needed, and the argument relativizes.
+\end{proof}
+
+\begin{lem}[Inside selection]\label{lem:inside}
+Let $Q$ be a computable cylinder law on a common history space including addresses, random instructions and any input-independent background. Require report events to be uniformly effectively open on this common cylinder space. If the actual centered law $P$ has a nonzero absolutely continuous part relative to $Q$, a fixed real tracked to arbitrary confidence is computable.
+\end{lem}
+
+\begin{proof}
+Choose a submeasure of $P$ of mass $a>0$ absolutely continuous to $Q$ and normalize it to $R'$. Use a fixed rational risk below $a/8$, so errors under $R'$ cost at most $1/8$. Approximate the density of $R'$ in $L^1(Q)$ by a nonnegative rational simple function on finitely many cylinders and normalize, within total variation $1/8$. The resulting law is computable; hardwire its finite description. The same approximation serves every request, giving strict majority, and Lemma~\ref{lem:majority} applies.
+\end{proof}
+
+Several consequences follow. Give every finite spacetime address and controller description positive computable reference weight; then in a computable ensemble even an arbitrary measurable choice among these countably many inhabitants, with world marginal absolutely continuous to the ensemble, is covered, so no fixed selection, even with hindsight, helps. In a countable atomic ensemble with effective future dynamics given a complete state $s$, a reliably tracked real is computable relative to each atom of positive mass; a single computably describable atom suffices to rule out hypercomputation. The same covers one inherited finite random configuration with effective conditional future, however noncomputable its probabilities, which is the situation of Theorem~\ref{thmG}(ii). If bounded laws are ordinary limits of uniformly computable finite-age laws, every tracked real is computable in $0'$.
+
+\paragraph{Why selection must be fixed.}
+Draw a question $(e,r)$ with full support. With probability $2^{-r}$ create a child saying no; otherwise simulate program $e$ and create a child saying yes only if it halts. Conditional on a child for that question the answer errs with probability at most $2^{-r}$. A cross-section of successful births can thus look accurate while no inhabitant can obtain answers; an unconditioned caller may wait forever.
+
+\paragraph{Why the laws must be checked.}
+Even from a blank tape, a local rule with a primitive noncomputable coin bias supplies independent tosses to a finite controller, and $N\ge1/(4\alpha d^2)$ tosses estimate the bias within $d$ at risk $\alpha$. A computable beginning alone therefore does not enforce a Turing bound when the laws are unrestricted. Neither route is used below.
+
+\subsection{One autonomous reader at equilibrium}
+
+Let $\mathcal K$ be the halting set in a standard enumeration of programs starting at $1$, and $x_{\mathcal K}=\sum_{e\ge1}3\cdot4^{-e}\1_{\mathcal K}(e)$, a separated code of exactly halting degree.
+
+\paragraph{Matter and moves.}
+Use a marked planar lattice whose fixed markings are computable, nonuniform in position and part of the matter. There is one mobile finite-state head. A tick chooses one of eight equiprobable instructions at the head, which can change its port, move one edge and change a local symbol; the finite local rule is the same everywhere, and a random instruction may affect both ends of an edge. The vertical line $x=0$ is the trunk, with home at $y=0$. Rows $y=1,2,\ldots$ are partitioned into successive blocks of lengths $1,2,3,\ldots$, and in block $n$ the rows ask about programs $1,\ldots,n$ in order; fixed delimiter marks tell the head when a block is complete. Each row stores a port bit $b_y$. At a trunk vertex the head moves up with probability $1/8$ and down with probability $1/4$ (no down move at home), and at a positive level it can also enter that row's horizontal path with probability $1/8$; unused probability is a stay. Moving up from a positive level copies the port bit to a display cell there, and moving down across the same edge clears the copy. At height $y$ exactly the positive rows below $y$ have copies, and at a block completion the last block on this display is a rational in base four with digits $0$ or $3$; its length gives its precision.
+
+\paragraph{The horizontal mechanism.}
+Row $y$ asks about program $e$; put $c_y=y+5$. Mark site $-c_y$, and mark a positive site $x>c_y$ as a \emph{turn} exactly if $e$ halts for the first time at step $x-c_y$; testing a specified site is a bounded simulation, so the layout contains no answer to an unbounded search. From port $0$ an outward track runs from $x=0$ to the turn, or is an infinite ray if there is none. At a turn $u=c_y+t$ the head changes track in one step at the same site, follows a return track from $u$ to $-c_y$ past the trunk without entering it, switches track there in one step, and follows a last track from $-c_y$ to $0$, arriving at port $1$. Every edge can be traversed both ways. On the outward part each vertex has half the weight of the previous one; from the switch at $u$ on, the weight doubles at every step toward port $1$. A move to a lower-weight neighbour has probability $1/8$ and to a higher one $1/4$, so both entry probabilities at the trunk are $1/8$. While the head is inside, the row port stores a vacancy, and on exit it records the endpoint reached. The two cases below show base-two log weights. An interior head leaves a vacancy at the trunk.
+\[
+\begin{array}{r@{\qquad}c}
+\text{turn at }u &
+\underbrace{0}_{\text{port 0}}\ \xleftrightarrow{\ u\ }\ 
+\underbrace{-u}_{\text{turn}}\ \xleftrightarrow{\ u+2c_y+2\ }\
+\underbrace{2c_y+2}_{\text{port 1}} \\[6pt]
+\text{no turn} &
+\text{port 0}\ \leftrightarrow\ {-1}\ \leftrightarrow\ {-2}\ \cdots\quad\big|\quad
+\cdots\ {-2}\ \leftrightarrow\ {-1}\ \leftrightarrow\ \text{port 1}
+\end{array}
+\]
+The two rays in the second line are disjoint, each measured from its own port. Define the nominal ratio $W_y=2^{2y+12}$ on every row. With a turn the difference in endpoint log weights is $2c_y+2=2y+12$ regardless of the halting time.
+
+Write $q_y=W_y/(1+W_y)$ on halting rows and $q_y=0$ otherwise. Restrict to one legal head on a track reachable from a port, the specified copies and vacancies, and no additional writing. Unused track extensions are excluded. Without a turn, traversing backwards from port 1 leads along a separate descending ray and never reaches port 0. The blank-prefix return promise rules out that whole component. On a halting row both ports communicate and $(1-q_y)W_y=q_y$. On a nonhalting row only the port-0 ray has selected mass.
+
+\paragraph{The selected law.}
+Let $\nu$ be the product law of port bits with these probabilities of one. Give trunk level $y$ unnormalized mass $2^{-y}\nu(db)$, and a selected interior vertex of row $y$ the product law on the other bits times $2^{-y}(1-q_y)w_j$, where $w_j$ is the vertex weight (starting at $1$ at port $0$), with the active bit vacant. The total is finite: the trunk contributes $2$, and the interior of row $y$ at most $2^{-y}$ by summing the geometric tails from its occupied endpoints. On each edge the lower weight times $1/4$ equals the higher weight times $1/8$ on each selected track, and the display moves are bijections. After normalization this is detailed balance, and it extends to a stationary two-sided history invariant under time reversal. The selecting promise is that the head returns home with the first $m$ port bits simultaneously blank at some future visit, almost surely for each finite $m$; there is no promise of a visit with the whole tape blank.
+
+\begin{proof}[Proof of Theorem~\ref{thmH}(i)]
+Observe the chain at consecutive trunk dates, counting a horizontal trip as one stay. Every legal trip ends almost surely. In a two-sided stationary path the trunk thus has positive mass and there is a previous trunk date almost surely. Let $T$ be the trunk set, $A\subset T$, and $\sigma$ the next strictly positive trunk time. Stationarity gives
+\[
+ \Pr(X_0\in T,X_\sigma\in A)
+ =\sum_{j\ge1}\Pr(X_{-j}\in T,X_{-j+1},\ldots,X_{-1}\notin T,X_0\in A)
+ =\Pr(X_0\in A).
+\]
+The trace is therefore stationary conditional on a trunk date. Its height is the reflected chain with the vertical probabilities above, independent of the tape. On a stay only that row can change, and reversing each finite trip shows that its port kernel preserves $q_y$. Starting at $\nu$, conditioning on the sequence of trace heights alone preserves $\nu$. Conditioning also on the physical durations need not do so.
+
+The height together with any finite collection of bits is irreducible on the allowed states. Its invariant probability is proportional to $2^{-y}$ times the finite product, which fixes the full trunk law. Splitting at the last trunk date then determines the interior law and normalization. This proves uniqueness for stationary laws with a finite legal head on the selected sides.
+
+At home $\sum_y\Pr_\nu\{b_y\ne\1_{\mathcal K}(e(y))\}\le\sum_{y\ge1}2^{-2y-12}<\infty$, so almost surely only finitely many bits differ from the repeated halting tape, and every finite change on connected rows, with the nonhalting rows fixed at zero when occupied, has positive mass. These states, allowing one vacancy during a trip and a finite legal head position, form one countable communicating class, so the chain is positive recurrent and, being lazy, aperiodic. Every complete state of the class returns infinitely often almost surely, every finite prefix is blank at home infinitely often, and the stationary process is mixing by the convergence theorem for countable chains. The all-zero infinite tape lies in a different class. At home it belongs to the topological support but has zero mass. Each atom computes $\mathcal K$ with finitely many exceptions hardwired, and a halting oracle with finite data describes each atom. The single-time configuration has finite entropy, as the binary entropies are $O((y+1)4^{-y})$, the head level has an exponentially bounded mass function, and given a level the head's position has uniformly bounded entropy. Indeed, split the interior by the endpoint on its slope, assigning the valley to one side. The distance weights on each side are geometric, truncated at the valley when connected, with entropy bounded independently of its distance. The displays and vacancy are determined by the bits and head.
+\end{proof}
+
+Entropy measures uncertainty among alternatives; it does not charge for describing what they have in common.
+
+\subsection{From a birth to a finite answer}
+
+Condition on a home date under stationarity. This is the ready pattern, with bits distributed as $\nu$. Let $Y_n$ be the display of block $n$ the first time after ready that the height $1+n(n+1)/2$ is reached, which happens almost surely and is recognized by the end delimiter. Everything below that height was copied on the last upward crossing of its edge, and a random finite itinerary of trace heights alone up to the first hit leaves the bits distributed as $\nu$. Hence the error probability of the block is at most the sum of its row errors, and for all first completions of sizes $m\ge n$ in one biography
+\begin{equation}\label{eq:inh-union}
+ \Pr\{\text{some }Y_m,\ m\ge n,\text{ is wrong}\}\le\sum_{y\ge n}2^{-2y-12}=\tfrac43\,2^{-12}4^{-n}.
+\end{equation}
+On the good event $|Y_m-x_{\mathcal K}|\le4^{-m}$ for every such $m$. We score one first completion per requested size under the finite labelled report convention of Section~\ref{sec:reports}. No separate memory, validation computer or permanent answer tape is implemented by the head. This is not correctness at all recurrences of a fixed size: even rare wrong configurations recur.
+
+\paragraph{From a stationary date.}
+Let $\tau_{\rm h}$ be the time from home to the next home date. Uniformly over all home tapes on the selected sides, including the blank one,
+\begin{equation}\label{eq:inh-return}
+ \E\tau_{\rm h}\le98,\qquad \sup\E\tau_{\rm h}^2<\infty .
+\end{equation}
+On the starting slope the distance increases with probability $1/8$ and decreases with probability $1/4$. Starting one step in, bounded stopping of the distance gives mean time at most eight to that endpoint or the valley. From one step in, before the original endpoint or the valley, extend the increments of distance to an unrestricted walk. They have negative mean and a positive exponential parameter with moment generating function below one. Survival to time $n$ forces their sum to be at least $-1$, giving a uniform geometric tail. This includes a ray. On a connected path the chance of reaching the valley is $1/(2^l-1)$ for starting slope length $l=u$ or $v=u+2c_y+2$. This follows by stopping $2^{\rm distance}$ at the two ends of the slope. From any interior point the log-weight drift gives mean exit time at most $8v$ by stopping first at bounded times. The Markov property in blocks of $16v$ gives second moment $O(v^2)$. Since $v\le3u+2$, multiplication by $2^{1-u}$ bounds the extra second moment uniformly. Indeed the log weight drifts up at least $1/8$ per tick over a range of at most $v$, so each such block halves the survival bound. The additional mean is at most $8(3u+2)2^{1-u}\le40$. A trip thus lasts at most $1+8+40=49$ ticks on average.
+
+The trace has invariant home mass $1/2$, so its mean return length is two. The trace return length $L$ has finite second moment by the same negative-drift estimate. Write $D_i$ for the physical duration of trace step $i$. Given its height itinerary, each duration $D_i$ has uniformly bounded second moment because later height choices are independent of its duration. Apply $(\sum_{i\le L}D_i)^2\le L\sum_{i\le L}D_i^2$. This gives \eqref{eq:inh-return} uniformly over the initial tape.
+
+At a stationary date use the first home visit at or after that date. By reversing histories the mass of landing in a set $A$ of home states is $\sum_{j\ge0}\int_A\pi(ds)\Pr_s(\tau_{\rm h}>j)=\int_A\pi(ds)\E_s\tau_{\rm h}\le98\,\nu(A)$, and the same domination holds for later events. Since $98(4/3)2^{-12}=49/1536<1$, even $98$ times the bound \eqref{eq:inh-union} is below $4^{-n}$.
+
+\begin{proof}[Proof of Theorem~\ref{thmH}(ii)]
+Choose $n$ effectively with $4^{-n}\le\min(2^{-k},\alpha)$ and report $Y_n$. By \eqref{eq:inh-union}, and by the domination above from a stationary date, the tracking contract holds. The global stationary law, its centered version and the local limit have not been interchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmH}(iii)]
+Start the head at home with every bit zero. At any date the probability that the last home visit was more than $m$ ticks ago is at most $\sum_{j>m}\sup_s\Pr_s(\tau_{\rm h}>j)=O(1/m)$ by \eqref{eq:inh-return}, so no head mass escapes to infinity and compactness gives subsequential local limits, with one legal head. At a fixed head position legality and the required copies pass to the limit. A nonhalting row cannot acquire an occupied one or a head on the disconnected side. No eventual-return condition is inferred from weak convergence. On legal states the hold probability is at least $1/2$, so the kernel is $(I+R)/2$ for a Markov kernel $R$, and consecutive time laws differ in total variation by at most the distance between consecutive fair binomial laws, which tends to zero; the finite-range update preserves local continuity, so every limit is invariant. The trace argument proves uniqueness for stationary laws with a finite legal head on the selected sides. Hence every limit equals $\pi$. This is weak convergence only: at every finite age the tape has finitely many ones while $\pi$ has infinitely many, so the two complete laws are at total variation one. A computable schedule of ages or an effective stopping rule meeting the contract would make a real tracked under an effective record law noncomputable, contrary to Lemma~\ref{lem:majority}. Each fixed finite experiment is nonetheless imitated arbitrarily well.
+\end{proof}
+
+\subsection{Knowing that it knows}
+
+\paragraph{A proof of reliability under a theory.}
+Given the layout, transition law, stationarity and return promise, a reader able to carry out the argument has a finite proof of the reliability bound. The eight-instruction head supplies reports. Its moves do not exhibit a proof-writing routine. The promise ``for every finite prefix, eventually blank at home almost surely'' has no uniform time clause; finitely stating it differs from witnessing it in finite time. If instead a nonempty effectively compact family of laws sufficed for one common reader, the covering search of Theorem~\ref{thmF}(ii) would compute the real. Consistency, local evolution and stationarity are closed conditions, so the selection used here, a countable intersection of eventuality conditions, cannot be replaced by any effectively compact sufficient promise; detailed balance and the local equations alone do not select.
+
+\paragraph{No uniform proof of the digits.}
+A sound, computably checkable certificate system proving arbitrarily narrow rational enclosures of $x_{\mathcal K}$ would compute it by enumerating proofs. Even almost surely error-free stopping fails for this law: the support of finite records from home is enumerable (finite prefixes of bits with a halting witness for each one, and finite legal trajectories), every consistent finite pattern has positive probability, so a protocol that stopped almost surely and never erred off a null set could be searched for \emph{any} stopping transcript, computing $x_{\mathcal K}$.
+
+\paragraph{No finite authentication against arbitrary beginnings.}
+An acceptance reached by finite contact is an increasing union of bounded acceptances. If it has probability $p>0$ under $\pi$, some finite truncation has probability above $p-\eta$, and by part (iii) the same truncated test has nearly that probability at sufficiently old computable finite starts. So the supremum of false-acceptance probabilities over those starts is at least $p$, including records of supposed memories and local tests of the apparatus. 
+
+Stationary competitors on the same rails exist too. Fix $M$, keep the selected law for rows $y\le M$, and for every higher row give port $1$ probability $W_y/(1+W_y)$ whether or not there is a turn, including the second descending ray where there is none. On disconnected rows give the two rays independent geometric weight profiles from their own ports, with endpoint masses in ratio $W_y$. This preserves detailed balance and the layout but violates the blank-prefix promise. Given finitely many true low-row statuses, the higher port probabilities are explicit. Bounded position tests use bounded simulations, and the level and both distance tails have geometric bounds, so even the normalizer is computable. The laws converge locally to $\pi$ as $M$ grows. If competitors must also mix and satisfy the return promise, change the markings by putting turns only for first halts by step $s$; these laws are computable, recurrent and mixing, and they agree with the original on every fixed finite list of rows eventually.
+
+\paragraph{What can be tested from inside.}
+Choose a risk $\delta$ and block sizes so large that all the following first answers are jointly correct except with probability $\delta$. Enumerate partial binary programs $\varphi_i$, form effectively a program of index $e(i)$ that halts just if $\varphi_i(i)$ returns $0$, and record the proposed bit $a_i$ for $\1_{\mathcal K}(e(i))$. On the good event, $\varphi_i(i)\downarrow$ implies $a_i\ne\varphi_i(i)$, and a finite simulation finding equality refutes the answer.
+
+Consider a computable joint history law with uniformly effectively open answer events, so intersections with finite unions of cylinders have lower semicomputable probabilities. Suppose the event of completing every answer with no refutation has positive probability. Fix a finite union of cylinders of positive probability on which its conditional probability exceeds $3/4$. Such a union exists by approximation of measurable events in measure. For each $i$, enumerate conditional masses of the two answers and take the first bit whose mass exceeds $1/4$. Such a bit exists because their sum exceeds $3/4$. If $\varphi_i(i)$ converges, its value has mass below $1/4$, since it refutes the sequence. This defines a total computable binary function differing from each defined diagonal value, impossible at its own index. 
+
+Select increasing block sizes at least $e(i)$ and above a common risk cutoff. Require the first $j$ answers and reject if any of the first $j$ diagonal simulations within $j$ steps refutes one. Under a specified computable law answering almost surely, both pass and fail are enumerable events with total probability one. Pass probabilities decrease to zero. Compute their probabilities by running both enumerations. Search by strict comparison for one below $\beta$. Run these comparisons in parallel so equality at one index cannot stall the search. Under the selected law acceptance is at least $1-\delta$. Here $0<\beta<1$ is rational. A separate finite recorder suffices for the selected test, whereas indefinite dovetailing requires growing scratch space. There is no common test against every effective competitor.
+
+\begin{proof}[Proof of Theorem~\ref{thmH}(iv)]
+The first statement is Lemma~\ref{lem:majority}. For the entropy statement, on the same scaffold both the all-zero initial state and the exact repeated halting tape at home are point masses of Shannon entropy zero with the same local dynamics; the second is an atom of positive mass of $\pi$ conditional on home, so starting there gives access by \eqref{eq:inh-union} divided by its conditional mass, which exceeds $1-\sum_y2^{-2y-12}$, while the first does not by part (iii). So a low-entropy beginning is not sufficient for the Turing bound. Nor is it necessary: by Lemma~\ref{lem:majority} the bound holds whenever records are effective, for instance in a two-sided stationary history of independent fair coins with ample ordinary computing resources. The remaining statements follow from the reliability proof and finite-age imitation above.
+\end{proof}
+
+Neither ensemble entropy nor a temporal boundary decides the issue; a low-entropy macrostate is a further physical condition that specifies no algorithm for sampling its microstates.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Cosmologies and a fixed noncomputable target.}\label{tab:cosmo}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.53\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}@{}}
+\toprule
+Cosmology or premise & Decision\\
+\midrule
+Computable beginning, effective finite records & Impossible at every finite age and adaptive stop\\
+Computable beginning alone & Possible with an oracle parameter in the law\\
+Eternal, with effective centered finite records & Impossible\\
+Same guarantee across an effectively compact class with effectively open finite-test inequalities & Impossible\\
+Stationary law as a local limit from an effective beginning & At most $0'$; attained here\\
+One recurrent machine on finite descriptions, with effective future given its finite state & Impossible from one inherited machine\\
+Exact recurrence of an infinitely informative configuration & Possible (Theorem~\ref{thmH})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Observable differences.}
+A known bound on the world's age with known initial conditions can exclude records outside its causal reach, and a specified statistical model can be rejected as above. An effective record of genuine resets of all relevant matter would justify a very different computation from a head returning to an empty display. Seeing finitely many registers blank, equilibrium-looking frequencies or rare correct predictions cannot certify the distribution of the untouched remainder, and even a perfect view of the future law from one date need not tell whether there was a past boundary. In an infinite universe there may be copies with the same apparent memories; occurrence somewhere has no reliability content without weights for where the reader is, and counting late copies, conditioning on a local birth and weighting by time spent observing are different operations, of which the domination above is a small solvable instance. These are existence and obstruction theorems for stated cosmologies; we make no empirical claim that our universe realizes the positive example.
+
+\paragraph{Relation to previous results.}
+The distinction between simulation and usable output follows Piccinini \cite{Piccinini}, and the finite-propagation route to simulation is in the tradition of Gandy \cite{Gandy} as developed by Arrighi and Dowek \cite{ArrighiDowek}; the condition here is directly on the finite records of an embedded apparatus. The probability arguments belong to the tradition of de Leeuw, Moore, Shannon and Shapiro \cite{dLMSS} and of the zero-measure cone theorem of Sacks \cite{Sacks}, discussed by Reimann \cite{Reimann}. For noncomputable coins see Ord and Kieu \cite{OrdKieu}, and for parameter recovery Kjos-Hanssen \cite{KjosHanssen}. The diagonal test uses the nullity phenomenon of Jockusch and Soare, see Brattka, Hendtlass and Kreuzer \cite[Lemma~7.8 and Corollary~7.10]{BHK}; the direct proof is given above. Malament--Hogarth idealizations \cite{Hogarth,EtesiNemeti} grant an infinite past of an event, and Aaronson and coauthors \cite[Sections~3--5]{AaronsonCTC} obtain halting-oracle power from closed timelike curves; the equilibrium here is one ordinary forward Markov law for all requests, with neither a signal from the future nor an input-dependent consistency solver. Galatolo, Hoyrup and Rojas \cite{GHR} study noncomputable invariant measures and Marcovici, Sablik and Taati \cite[Proposition~2.2]{MST} prove computability of a unique invariant law of a computable probabilistic cellular automaton. For reversibility, recurrence, Kac's formula and countable-chain convergence see Aldous and Fill\footnote{D. Aldous and J. A. Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, unfinished monograph (2002, recompiled 2014), Chapter~3. \href{https://www.stat.berkeley.edu/~aldous/RWG/book.html}{stat.berkeley.edu/\textasciitilde aldous/RWG/book.html}.} and Levin and Peres \cite[Chapter~21]{LPW}. On centering see Srednicki and Hartle \cite{SrednickiHartle}; on how fluctuating-observer counts depend on a cosmological measure, De Simone et al.\ \cite{DeSimone}; on a low-entropy boundary versus statistical assumptions, Callender\footnote{C. Callender, Thermodynamic asymmetry in time, in E. N. Zalta and U. Nodelman (eds.), \emph{The Stanford Encyclopedia of Philosophy}, Summer 2026 Edition. \href{https://plato.stanford.edu/archives/sum2026/entries/time-thermo/}{plato.stanford.edu/archives/sum2026/entries/time-thermo}.} and Chen \cite{Chen}. The example is a lattice cosmology and leaves the measure problem of relativistic cosmology open.

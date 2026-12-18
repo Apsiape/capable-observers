@@ -1,0 +1,112 @@
+\section{One lamp for every forecaster}\label{sec:lamp}
+
+\subsection{The premises}\label{sec:premises}
+
+Premise (P) of Definition~\ref{def:lamp} is a closure condition on what a world lets a mind \emph{do}. A theory realizing ideal finite programs, with their growing work space, has it; a finite organism as such need not. It suffices that a proposed successful procedure can be wrapped in ordinary input and output operations without changing its resource law. Finite apparatus choices, collaborators and resources are encoded as instructions in the same interface, and one procedure may be run on every positive integer, each request being finite. A fixed unnameable real resource may be part of the world. What the observer cannot do is switch to a new, individually chosen infinite advice string for each question. A resource delivered only to a particular observer that cannot be wrapped is a genuine exception. No algorithm for any probability is assumed.
+
+Premise (L1) adds one physical apparatus. A finite interpreter, fresh work cells and a clock suffice; equivalently, a randomized preparation of finite apparatus with the same distribution of contacts as the drawn controller's own experiment. The clock measures ticks from launch, and waiting $T+1$ ticks after a return suffices. Syntax errors may run silently. A finite computation simulated inside the lamp need not run in one tick; it must have the same output law, and its timing must respect the wait. Self-simulation is harmless when calls take steps and every finite truncation is well founded. For a law that no computer can simulate, the access required by (L1) is itself a premise, and a standalone run need not come with it. The wrapper of Section~\ref{sec:level1} is given its own index as an ordinary input when its row is evaluated; it never has to discover its own description.
+
+Premise (L2) requires that the selected branch keeps the resources the forecaster would have on its own, including those used after a guess. Existence of each finite marginal, or an estimator available only on a different preparation, does not suffice. For a Bernoulli mean, $N$ independent draws err by more than $u$ with probability at most $1/(4Nu^2)$, by the variance bound; allocating summable risks gives (L2) from fresh trials. Arbitrary quantum or destructive operations may occur within a trial. Repeatability of a supplied specimen is never deduced from locality.
+
+\subsection{Level one: a threshold statistic}\label{sec:level1}
+
+Index the instruction strings, including defaults, by $i=e+1\ge1$ and let $p_i$ be the probability that procedure $i$ on input $i$ ever produces its designated yes output; silence counts as no. Define
+\[
+ b_i=\1\{p_i>1/2\},\qquad D=\sum_{i\ge1}3\cdot4^{-i}b_i .
+\]
+$D$ measures the share of a specified mix of instruments whose success probability exceeds one half. It is a statistic of a family of laws: the chance of success on one random launch would instead average the $p_i$ themselves.
+
+\begin{proof}[Proof of Theorem~\ref{thmC}(i)]
+Suppose a procedure establishes $D$. Wrap it to take $i$, request accuracy $4^{-i}/2$ at risk $1/8$, decode the $i$-th bit by finite interval comparisons (taking a fixed default on invalid answers), and emit yes exactly when the decoded bit is zero. The wrapper is a procedure of the class, with some index $d$. If $b_d=0$, the decoded bit is zero with probability at least $7/8$, so $p_d\ge7/8$ and $b_d=1$. If $b_d=1$, then $p_d\le1/8$ and $b_d=0$. Both are impossible, including the tie $p_d=1/2$. An extra error probability below $3/8$ in the wrapper leaves a strict gap by a union bound. No fresh specimen, reset, fixed-point theorem or detection of a tie was used.
+\end{proof}
+
+The sharp comparison is intentional. Estimating $p_d$ to a fixed accuracy and negating a randomized forecast near $1/2$ need not work. Reflective oracles may randomize at equality \cite{FTC}. The self-negating half-threshold machine in \cite[Example~3]{LTF} forces a fair split. The next level dispenses with thresholds.
+
+\subsection{Level two: the flash-time law}\label{sec:level2}
+
+Under (L1) let $\tau$ be the first flash time, with $\tau=\infty$ for no flash, $\Fflash(t)=\Pr(\tau\le t)$ and $R=\Pr(\tau<\infty)=\lim_tF(t)$. These are the finite readings and the ultimate yield of one apparatus. For $\delta>0$ the least adequate date
+\[
+ t_\delta=\min\{t\ge0:\ R-\Fflash(t)\le\delta\}
+\]
+exists by continuity of probability from below. It is a constant of the law, possibly unknown, never a requested oracle value.
+
+\begin{proof}[Proof of Theorem~\ref{thmB}(i)]
+For a controller $e$ on input $k$ returning $T$, the event $\{t_\delta\le T<\infty\}$ on the selected row entails $t_\delta<\tau<\infty$, because the first flash comes strictly after $T$ and in finite time. Multiplying by the probability of the row and using that the branch preserves the law of the procedure,
+\begin{equation}\label{eq:delay}
+ w_{e,k}\Pr_e\{t_\delta\le T<\infty\mid k\}\ \le\ \Pr\{t_\delta<\tau<\infty\}=R-\Fflash(t_\delta)\ \le\ \delta .
+\end{equation}
+No independence between a guessed deadline and a hypothetical test of itself is needed. A strictly late first flash matters at atoms; an earlier false flash could destroy the inclusion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmB}(ii)]
+Take any procedure returning such tables, possibly partial. On input $k$ request error $2^{-k}$ and risk $1/8$, and return the last finite support point of the answer, or zero. The event of finite times beyond that point has estimated mass zero, so on success the true probability of a later finite flash is at most $2^{-k}$ and the returned date is at least $t_{2^{-k}}$. By \eqref{eq:delay} for this fixed procedure $a$, its success probability is at most $2^{-k}/w_{a,k}\le2^{a+2}k^2\,2^{-k}\to0$. No repetition is required. The argument separates late returns from nonreturn; in the one-point compactification of the finite dates, point masses at later and later dates converge weakly to silence.
+\end{proof}
+
+\subsection{Level three: the yield}\label{sec:level3}
+
+\begin{proof}[Proof of Theorem~\ref{thmB}(iii)]
+Let a fixed forecaster give at most one rational $q$ on request $k$, possibly never returning. Put $r=2^{-k}$ and convert the forecaster into a date procedure $a$: obtain $q$, then estimate $\Fflash(0),\Fflash(1),\ldots$ by (L2) to error $r/4$ with total risk $r$, and return the first $t$ whose estimate exceeds $q-3r/2$. Suppose the guess is correct, $|q-R|\le r$, and the estimates are good. Even in the hardest case $q=R+r$, eventually $\Fflash(t)>R-r/4$, so an underestimate by $r/4$ still crosses the strict threshold and the search terminates. At the crossing $\Fflash(t)>q-7r/4\ge R-11r/4>R-3r$, so the returned date is at least $t_{3r}$. On the selected row, the ordering is
+\[
+ \underbrace{t_{3r}}_{\text{fixed by the law}}
+ \ \le\ \underbrace{T}_{\text{wrapper returns}}
+ \ <\ \underbrace{\tau}_{\text{lamp flashes}}
+ \ <\ \infty .
+\]
+Silence at $\infty$ is outside this late-flash event. Charging $r$ for bad estimates and applying \eqref{eq:delay} at $\delta=3r$,
+\begin{equation}\label{eq:forecast}
+ \Pr\{\text{a returned guess within }2^{-k}\}\ \le\ 2^{-k}+\frac{3\cdot2^{-k}}{w_{a,k}}\ \le\ (1+12\cdot2^ak^2)\,2^{-k}.
+\end{equation}
+A wrong guess may lead to an endless search; the catalogue deliberately contains partial procedures. The bound holds for each fixed forecaster and excludes honest stopping even with finite advice specific to the law. On any coupling of the requests with these marginals the hit probabilities are summable, so by the Borel--Cantelli lemma almost surely only finitely many hits occur. The quantifier covers one guess per request; it does not score a new program, hardwired with the answer, for each precision.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmB}(iv)]
+Using almost surely completing finite calls, estimate $\Fflash(t_j)$ at increasing dates $t_j\to\infty$ with errors tending to zero and summable risks, and display the latest estimate. By the Borel--Cantelli lemma almost surely only finitely many estimates are bad, and $\Fflash(t_j)\to R$, so the display converges to $R$ almost surely. There is no conflict with \eqref{eq:forecast}, which raises the demanded precision on a specified schedule; the display has no certified rate.
+\end{proof}
+
+\begin{rem}[An alternative coding bound]\label{rem:coding}
+If the forecaster's output masses are uniformly lower semicomputable in $Z$ and $K^Z(R\restr k)\ge k-O(1)$, as in D(i), there is another proof of the upper bound in \eqref{eq:forecast}. Draw $k$ by its Elias gamma code from fair bits, run the forecaster, and select uniformly one of the boundedly many $k$-bit dyadic cells meeting its error interval. On a hit the true prefix is selected with constant probability, so this gives a $Z$-lower-semicomputable semimeasure assigning the true prefix at least a constant times $\Pr(\text{hit}_k)/k^2$. The coding theorem and $K^Z(R\restr k)\ge k-O(1)$ bound that mass by $O(2^{-k})$. What \eqref{eq:delay}--\eqref{eq:forecast} add is a direct proof by mass inclusion for the actual procedures, valid without any effective presentation of the law, with an explicit constant, partial forecasters, and separate access requirements for total variation and for the yield.
+\end{rem}
+
+\subsection{An exact criterion for monotone probes}
+
+\begin{prop}\label{prop:deadline}
+With fresh trials and ordinary interleaving of procedures, the limit of an increasing sequence of uniformly estimable readings is established if and only if one procedure, given a tail allowance and a risk, returns an adequate date with at least the requested confidence, nonreturn counting as failure.
+\end{prop}
+
+\begin{proof}
+Given a measurement, run the search of Section~\ref{sec:level3} at a third of the desired tail allowance, splitting the risk between the guess and the estimates. Given a date procedure, obtain a date and estimate the reading there, splitting tolerance and risk between the two steps. An erroneous high guess may cause nonreturn in the first direction, and a partial date procedure can stall in the second. For almost-sure termination, dovetail independent attempts whose bad-or-stalled probabilities sum to at most the requested risk and tend to zero, and take the first completion. The chance that none completes is at most the infimum of those bounds, and any wrong first completion is covered by the sum. This uses restartable access; \eqref{eq:delay} already excludes the weaker partial search.
+\end{proof}
+
+\subsection{What forces the contradiction}\label{sec:forces}
+
+\paragraph{Positive weights suffice qualitatively.}
+Suppose a lottery gives row $(e,k)$ a weight $v_{e,k}>0$, and a procedure can find positive rational lower bounds for any requested weight by successive refinement (\emph{uniform weight access}), and can afterwards run an alleged measurement intact. Controllers are numbered from zero and inputs from one. On input $i\ge1$ a date procedure finds $0<l\le v_{i-1,i}$, then uses the alleged measurement and the search of Section~\ref{sec:level3} with $r=l/16$, giving the three steps total failure probability at most $1/4$. If this procedure has index $d$, evaluate its row $(d,d+1)$ and put $\delta_0=3v_{d,d+1}/16$. On the good event the returned date $T$ has $R-\Fflash(T)<3l/16\le\delta_0$, so $T\ge t_{\delta_0}$, with probability at least $3/4$. Inequality \eqref{eq:delay} at the fixed tolerance $\delta_0$ allows at most $3/16$. Using a fixed larger tolerance avoids applying \eqref{eq:delay} at a random argument. A quantitative version without weight access is in Section~\ref{sec:lotteries}. For a joint lottery with correlated resources, the law given the branch must still implement the procedure.
+
+\paragraph{Timing errors.}
+Suppose the conditional probability of a late finite flash is at least $c\Pr_e\{t\le T<\infty\mid k\}-\eta$ for every fixed $t$, with $c>0$. Then \eqref{eq:delay} bounds the date success by $(\delta/w_{e,k}+\eta)/c$, which for $\eta<c$ still rules out success approaching one, although with a fixed $\eta>0$ it does not give summably few hits. A small error rate per tick need not satisfy this condition: if a false flash is unavoidable with conditional probability at least $\rho>0$ on each silent tick, then $1-\Fflash(t)\le(1-\rho)^t$ and $R=1$, and that detector fails the waiting premise.
+
+\paragraph{Power of the law.}
+No step replaces an unknown world by a Turing simulation. Extra sensors, noncomputable constants or a prepared answer to a previous problem may be used by the forecaster, provided the lamp covers the enlarged class. An enlarged class has its own hidden yield if its lottery still preserves the enlarged resource law and its procedures retain post-guess estimation. A sensor accessible only outside the lottery, a branch correlated with the observer's resource, or a trial that exhausts the source can invalidate the branch step. The argument supplies no real that is hidden from every possible extension.
+
+\paragraph{Kinematics versus control.}
+A lottery of procedures that must all finish almost surely has yield one if each completion is followed by a flash; it fails closure under partial search. Arbitrarily long waiting, finite records or spatial extent by themselves do not give \eqref{eq:forecast}.
+
+\subsection{Each premise does work}\label{sec:boundary}
+
+\begin{proof}[Proof of Theorem~\ref{thmC}(ii)]
+Take unbounded ordinary deterministic computation with a fixed known start for each input, no stochastic resources, and a switch actuated by an answer. This has the closure of (P), partial programs included. At any fixed preparation every event has probability $0$ or $1$, and under the pointwise convention of Definition~\ref{def:establish} each such number has a constant correct procedure; there is no uniform way to choose those procedures. Here $p_i\in\{0,1\}$, so $D$ codes the diagonal set of $i$ for which procedure $i$ says yes on input $i$, which is noncomputable by Theorem~\ref{thmC}(i). Its weights define an external distribution over reliability predicates. In a stochastic model with an actual lottery, a raw yes frequency would measure the weighted mean of the $p_i$, generally different from $D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmC}(iii)]
+Give each standalone experiment one random bit $B$ of bias $\theta$ and unlimited independent fair bits; nothing inside an experiment can redraw $B$. The lamp draws its row independently, and the controller gets the same one-bit resource and fair stream as on its own. Use the weights of (L1), with controller $0$ returning zero exactly when $B=1$, controller $1$ silent, and all ordinary partial controllers with these resources enumerated from index $2$ on; use the required delay and silence on nonreturn. Let $r_b$ be the conditional yield given $B=b$. The controller list and the numbers $r_0,r_1$ do not depend on $\theta$. Given $B=0$ only rows with $e\ge2$, of total weight $1/4$, can flash, so $r_0\le1/4$; given $B=1$ the rows of controller $0$, of total weight $1/2$, flash, so $r_1\ge1/2$. The yield is $(1-\theta)r_0+\theta r_1$, and at
+\[
+ \theta=\frac{3/8-r_0}{r_1-r_0}\in(0,1)
+\]
+it equals $3/8$, which a constant procedure establishes. No controller is given digits of $\theta$; the experiment is fixed first. Inequality \eqref{eq:delay} and Theorem~\ref{thmB}(ii) still apply, using the universal rows from index $2$ on; this finite change of catalogue changes only constants.
+
+The lost resource is (L2). With $B$ fixed, each $r_b$ is the yield of a fair-bit lamp with finitely many modified rows, hence left-c.e.\ and uncomputable by Theorem~\ref{thmD}(i). If $\theta$ were computable, $r_0=(3/8-\theta r_1)/(1-\theta)$ would also be right-c.e., hence computable; so $\theta$ is uncomputable. At some finite tick the two conditional values of $\Fflash$ differ, since their limits differ. Both are computable, so their mixture $\Fflash(t)$ there is uncomputable. One draw of $B$ cannot estimate that mixture reliably: for risk below a quarter of the smaller of $\theta,1-\theta$, conditioning on either value of $B$ would give a fair-bit estimator of $\Fflash(t)$ with success above $3/4$, hence a computation of $\Fflash(t)$ by the majority argument of Section~\ref{sec:nature}, which is impossible.
+\end{proof}
+
+\begin{rem}[Another route to hiddenness]
+An extra premise can force hiding with no programmability at all. Suppose two actual preparations differ in a bit, while their entire accessible record laws under every strategy are within total variation $1-\gamma$, $\gamma>0$. For the same strategy on both preparations, the difference of its yes probabilities is at most $1-\gamma$, so its two error probabilities sum to at least $\gamma$. A single erased record with no other copy is an example. Full support of each finite transcript does not suffice: repeated independent readings from distinct coin biases permit arbitrarily high confidence.
+\end{rem}

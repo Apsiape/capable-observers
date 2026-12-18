@@ -1,0 +1,137 @@
+\section{What does not hide: driven exclusion gases}\label{sec:gases}
+
+The constructions above use programmed devices or engineered tails. Here is a contrast in ordinary transport, where finite calculations certify the answer from both sides.
+
+\paragraph{The material.}
+On $\Z^d$, $d\in\{1,2\}$, each adsorption site carries a bit $\eta_x$, one meaning occupied, and all clocks are independent Poisson clocks. Every nearest-neighbour bond interchanges its bits at rate $c_e\in[c_*,c^*]$, $c_*>0$; in a film the contents of an elementary square may also rotate by a quarter turn, with bounded rates for each sense, a local stirring motion of the kind treated by Kovchegov \cite{Kovchegov}. On a finite set of oriented bonds there are additional attempted hops $10\to01$ at arbitrary finite rates, a localized drive. Each site $i$ of a finite nonempty set of contacts replaces its bit at rate $r_i>0$ by a Bernoulli bit of parameter $p_i\in(0,1)$. A static change of convention $\zeta_x=\eta_x\oplus\sigma_x$ at chosen sites turns exchange across it into the reaction $00\leftrightarrow11$, dissociative adsorption and recombinative desorption \cite{Mercado}. The spatial tables are uniformly computable with supplied upper and ellipticity bounds, finite lists of extra hops and contacts, and positive rates for both split writes at each contact, with no periodicity or statistical law assumed for the exchange disorder. Single-file diffusion, site blocking, exchange with a gas and localized forcing are standard idealizations \cite{Derrida,SMM1,Krapivsky,RedigSaada}. For computable tables on finite supports, with occupation term $V$ and local marks $g_a$ for finitely many clock types and locations (zero elsewhere), let
+\[
+ A_t=\int_0^tV(\eta_s)\,ds+\sum_{(a,s),\,0<s\le t}g_a(\eta_{s-}),\qquad\Lambda(k)=\lim_{t\to\infty}t^{-1}\log\E\exp(kA_t).
+\]
+A dilute immobile target with computable local deactivation rate $\ell(\eta)\ge0$ survives with $\E\exp(-\int_0^t\ell\,ds)$, so its decay rate is $-\Lambda(1)$ for $V=-\ell$, a soft version of the target-survival problem \cite{MVK,Grabsch}.
+
+\subsection{The mechanism: discrepancies move but cannot multiply}
+
+\paragraph{Local construction and the label walk.}
+To affect a fixed finite set from $n$ interaction steps away within time $T$ requires an ordered chain of $n$ clock rings, of probability at most $C_0(CT)^n/n!$ with computable constants; this constructs the process and permits finite boxes at fixed time, as in Harris's graphical construction \cite{Harris} with basic coupling \cite{DFF,TracyWidom}. Put a separate label at every site, holes included, and move labels only by exchanges and rotations. One label performs a walk with generator $Q$ for which counting measure is invariant. For a finite box $B$ containing the contacts and the drive, let $H$ be the first hit of $B$, $h(x)=\E_xe^{-\lambda H}$ and $b_\lambda=\lambda\sum_xh(x)$. Here $H=0$ on $B$, so visitors include the labels initially there. Discounting gives summability. Indeed, from distance $n$ reaching $B$ needs at least $n/2$ jumps even in lattice distance. If $C$ bounds the total rate, the discount is at most $(C/(C+\lambda))^{\lceil n/2\rceil}$, summable over shells.
+
+\paragraph{Capacity of the box.}
+Write $D_\lambda(f)=\langle f,(\lambda-Q)f\rangle$ on counting measure, for real $f\in\ell^2$. An oriented cycle $p$ of length $l\le4$ contributes half the sum of squared edge differences times its rate to $D_\lambda$. In $\sum_x f(x)(g(x)-g(px))$ around the cycle subtract $f(x_0)$ at one vertex from all $f$ values. Cauchy--Schwarz along the cycle bounds the modulus by $l$ times the product of the two edge-difference norms. Summing with the rates and adding the mass term gives the sector bound
+\[
+ |\langle f,(\lambda-Q)g\rangle|\le9\sqrt{D_\lambda(f)D_\lambda(g)}
+\]
+as in the sector method for nonreversible walks \cite{GaudilliereLandim,Mathieu}. Since $h=1$ on $B$ and $(\lambda-Q)h=0$ outside, summation and invariance give $D_\lambda(h)=b_\lambda$ and $\langle f,(\lambda-Q)h\rangle=b_\lambda$ whenever $f=1$ on $B$. Hence
+\[
+ \inf_{f|_B=1}D_\lambda(f)\le b_\lambda\le81\inf_{f|_B=1}D_\lambda(f).
+\]
+The symmetric form compares above and below to the unit lattice form with mass $\lambda$ by ellipticity and bounded cycle overlap. Its box capacity lies between one point capacity and the sum over $B$ of point capacities. For the latter bound take the maximum of point test functions clipped to $[0,1]$, whose squared differences are bounded by the sum of theirs. For the unit lattice the point capacity is the reciprocal of
+\[
+ (2\pi)^{-d}\int_{[-\pi,\pi]^d}
+ \frac{d^d z}{\lambda+2\sum_{j=1}^d(1-\cos z_j)}.
+\]
+Indeed evaluation at zero is integration of the Fourier transform, with equality in weighted Cauchy--Schwarz for a multiple of the reciprocal denominator. Comparing the denominator with $\lambda+|z|^2$ and integrating radially gives reciprocal scales $\sqrt\lambda$ and $1/\log(1/\lambda)$ respectively. Thus as $\lambda\downarrow0$,
+\[
+ b_\lambda\asymp a(1/\lambda),\qquad a(t)=(1+t)^{-1/2}\ (d=1),\qquad a(t)=1/\log(2+t)\ (d=2),
+\]
+with effective constants. Consequently writing $h_\lambda$ for $h$, the number $\mathcal V_t$ of distinct labels visiting $B$ by time $t$ satisfies $\E\mathcal V_t\le e\sum_xh_{1/t}(x)\le Cta(t)$.
+
+\paragraph{Order and repair.}
+Couple all preparations by the same attempts and writes. Exchanges and rotations are permutations, a directed attempt sorts two bits, and a write sets the same bit in every copy; these maps preserve order and never increase the number of disagreements. Mark labels forever once they visit $B$. A contact write on a disagreement removes one unit from the disagreement count on marked labels, sorting acts only there, permutations carry the count along, and each newly marked label adds at most one. So at any contact $r_i\int_0^td_i(s)\,ds\le\E\mathcal V_t$ for the disagreement probability $d_i$ of the extreme copies. By attractiveness and the semigroup property, the full-start law decreases and the empty-start law increases in stochastic order. Thus $d_i(t)$ is nonincreasing and at most $t^{-1}\int_0^t d_i(s)\,ds$. Prescribe a path of swaps carrying the bit at $x$ to $i$ in one time unit and suppress all other touching clocks along that path. Its probability $p>0$ gives $d_i(t+1)\ge p\,d_x(t)$, hence $d_x(t)=O_x(a(t))$. The two monotone limits agree on all finite sets by the union bound, giving the unique steady law. The range of a local table times the sum of its site discrepancies bounds the error for any preparation. Finite-time evaluation and strict search for a small bound certify each reading.
+
+\paragraph{Exponentially biased histories.}
+Histories of probability $e^{-O(t)}$ can carry the pressure. With $h=h_{1/t}$ fixed, let $\xi_x$ indicate that the current label at $x$ has visited $B$. For $\theta>0$ set $F(\xi)=\exp[\theta\sum_x\xi_x(1-h(x))]$. New marks on arrival cost zero in the exponent. A permutation $p$ changes it by $\theta d_p$, where
+\[
+ d_p=\sum_x\xi_x(h(x)-h(px)),\quad |d_p|\le4,\quad
+ d_p^2\le4\sum_{px\ne x}(h(x)-h(px))^2.
+\]
+Write $u_p$ for its rate. Then $\sum_p u_p d_p=\sum_x\xi_x(-Qh)(x)\le b_{1/t}$, since $-Qh\le0$ outside $B$ and $(1/t-Q)h$ is nonnegative with sum $b_{1/t}$. Also $\sum_p u_p d_p^2\le8D_{1/t}(h)$. Taylor's inequality therefore bounds the generator applied to $F$, divided by $F$, by $(\theta+4\theta^2e^{4\theta})b_{1/t}$. Stop at a finite marked count, integrate from $F=1$, then remove the stop by Fatou's lemma (only finitely many rings touch $B$ in finite time). As $\sum_x\xi_x h(x)\le t b_{1/t}$,
+\[
+ \log\E e^{\theta\mathcal V_t}\le(2\theta+4\theta^2e^{4\theta})t b_{1/t}=o(t).
+\]
+For any $\alpha,L>0$ fix $\theta\alpha>L$ and apply Markov's inequality to obtain
+\begin{equation}\label{eq:visitors}
+ \Pr\{\mathcal V_t>\alpha t\}\le e^{-Lt}\qquad\text{for all large }t .
+\end{equation}
+\subsection{Comparing preparations under a tilt}
+Absorb the field $k$ into $V,g_a$ for the comparison, and write $Z_t(u)=\E_u e^{A_t}$ with the rescaled $A_t$. Set $v=\|V\|_\infty$, $g=\max_a\|g_a\|_\infty$. Enlarge the fixed connected box $B$ to contain the contacts, drive, marked clocks' footprints, all observable arguments and the swap paths used below. Split contacts into the two independent write clocks. The rings touching $B$ have finite total rate $\nu$. Jensen's inequality and the Poisson exponential moment give, uniformly in $u$,
+\[
+ Z_t(u)\ge e^{-(v+g\nu)t},\qquad
+ \E_u e^{2A_t}\le e^{[2v+\nu(e^{2g}-1)]t}.
+\]
+
+\paragraph{Discarding expensive histories.}
+Choose $L$ so large that $\sqrt{3e^{-Lt}\E_u e^{2A_t}}\le Z_t(u)/2$ for all large $t$. Choose $K$ by the Poisson tail so the chance of more than $Kt$ touching rings is at most $e^{-Lt}$. For fixed $0<\beta<K$ call a gap short if its length is below $\delta\le1$. Count gaps from zero and between consecutive touching rings. A specified gap of the untruncated Poisson process is short with probability at most $\nu\delta$. Choose $\delta>0$ small enough that
+\[
+ 2^{\lceil Kt\rceil}(\nu\delta)^{\lceil\beta t\rceil}\le e^{-Lt}
+\]
+eventually. By independence of the first $\lceil Kt\rceil$ exponential gaps this covers more than $\beta t$ rings following short gaps under the count cap. The final gap, from the last ring to $t$, is counted separately. Only now fix an arbitrarily small $\alpha>0$. Discard also $\mathcal V_t>\alpha t$ by \eqref{eq:visitors}. Cauchy--Schwarz leaves at least half of $Z_t(u)$ on the retained histories.
+
+\paragraph{Inserting repairs.}
+Start a second copy at $w$ with the same clocks. In each gap of length at least $\delta$, including the final gap, compare the states on $B$ at the start. If they differ, use the initial $\delta$ to set the differing bits of the second copy to those of the first. For each such bit swap it to a contact, write the desired value, then reverse the swaps. Fix the order and paths in advance. The whole word has length at most a constant $m$ and net permutation identity. Exterior clocks are disjoint from the repair. Each inserted word removes at least one disagreement on marked labels. Shared sorting at a directed hop can move a disagreement between marked labels but cannot increase their count. A new mark contributes at most one, so at most $\mathcal V_t$ words are used.
+
+Let $u_*>0$ bound below the rates of the finitely many swaps and split writes used. Put
+\[
+\begin{aligned}
+ E_t&=2v\delta(\beta t+1+\alpha t)+2g\beta t+gm\alpha t,\\
+ p_0&=\min\left(1,\min_{1\le l\le m}\frac{(u_*\delta)^l}{l!}\right),\qquad
+ D_t=\sum_{0\le j\le m\alpha t}\binom{\lceil(K+m\alpha)t\rceil}{j}.
+\end{aligned}
+\]
+Occupations can differ for at most $\delta$ per short gap or repair. Original marks agree except after short gaps, and inserted marks each cost at most $g$. Thus the loss in the exponent is at most $E_t$.
+
+Condition on the exterior clocks. The density for the ordered touching rings is $e^{-\nu t}$ times the product of their rates. Total time is unchanged, so integrating $l$ inserted times over the ordered simplex of length $\delta$ supplies at least $(u_*\delta)^l/l!\ge p_0$. The original coordinates and inserted times are merely permuted into time order, with unit Jacobian. Given the augmented stream, deleting the indicated touching rings recovers the original and its insertion times. There are at most $D_t$ possible sets of deleted positions. Integrating and then removing the conditioning yields
+\[
+ Z_t(w)\ \ge\ \tfrac12 Z_t(u)e^{-E_t}p_0^{\alpha t}/D_t .
+\]
+By the binomial bound $\binom nj\le(en/j)^j$, the limsup of $t^{-1}\log(\sup_u Z_t(u)/\inf_w Z_t(w))$ is at most
+\[
+ 2v\delta(\beta+\alpha)+2g\beta+gm\alpha+\alpha|\log p_0|
+ +m\alpha\log\frac{e(K+m\alpha)}{m\alpha}.
+\]
+Let $\alpha$ tend to zero with $\delta,\beta$ fixed, then let $\beta$ tend to zero with $\delta\le1$. Thus
+\[
+ \lim_{t\to\infty}t^{-1}\log\frac{\sup_uZ_t(u)}{\inf_wZ_t(w)}=0 .
+\]
+
+\subsection{Computable bounds and local certificates}
+Restore the original $V,g_a$ and write $Z_t(u)=\E_u e^{kA_t}$.
+\begin{proof}[Proof of Theorem~\ref{thmJ}(i)--(ii)]
+Part (ii) is the bound on $\E\mathcal V_t$ and \eqref{eq:visitors}. For part (i), steady readings were treated above. By the Markov property $\log\sup_uZ_t$ is subadditive and $\log\inf_uZ_t$ superadditive, with equal limits per unit time, so for each $T>0$
+\[
+ T^{-1}\log\inf_uZ_T(u)\le\Lambda(k)\le T^{-1}\log\sup_uZ_T(u).
+\]
+For finite $T$ use reflecting boxes (omit crossing rings). The ordered-path error above bounds the probability of any influence on the local history through $T$. Under the tilt, Cauchy--Schwarz with the same second-moment estimate in both systems bounds the expectation error by twice the square root of that probability times a computable constant. The finite-state tilted matrix exponential is computable, so minimizing and maximizing over the finitely many box configurations approximates both ends uniformly. Searching increasing integer $T$ returns a bracket of any width.
+
+Write the tilted generator in the standard form \cite{ChetriteTouchette}
+\[
+ \mathcal A_k f=kVf+\sum_a u_a(e^{kg_a} f\circ T_a-f)
+\]
+for clock maps $T_a$ of rates $u_a$. For rational strictly positive cylinder tables $f$ we have the local Collatz--Wielandt formula (compare \cite{ABK})
+\[
+ \sup_f\min_\eta\frac{\mathcal A_k f}{f}
+ =\Lambda(k)=\inf_f\max_\eta\frac{\mathcal A_k f}{f}.
+\]
+Each one-sided bound follows by applying the positive tilted semigroup to the generator inequality and comparing $f$ to its positive minimum and finite maximum. Each strict certificate involves only the finitely many clocks meeting the table or the observable.
+
+For completeness take $b>\Lambda(k)$ and choose $T$ with $\sup e^{-bT}Z_T<1$. In a reflecting box of radius $n$ put
+\[
+ f_n=\int_0^T e^{-bs}Z_s^{(n)}\,ds,\qquad
+ (\mathcal A_k^{(n)}-b)f_n=e^{-bT}Z_T^{(n)}-1 .
+\]
+The right side is uniformly strictly negative for large $n$. Extending $f_n$ as a cylinder adds only boundary rings. For each such ring two initial states differ only near the boundary. Its effect on the integral is bounded by a constant depending on $T,b,k$ times the square root of the factorial propagation tail, uniformly for $s\le T$. This dominates any polynomial growth of the boundary count. Hence the strict sign survives, as do positivity and strictness under sufficiently close rational approximation of the finite table. For $b<\Lambda(k)$ choose $\inf e^{-bT}Z_T>1$ and reverse signs. This proves completeness independently of the finite-time search.
+
+For a nonzero loss table $\ell\ge0$, prescribe a finite sequence of swaps and writes reaching a positive-loss pattern and hold it for a fixed interval. Suppressing all other touching clocks gives uniform positive probability, so the survival expectation contracts by a fixed factor in each such time block. Thus $-\Lambda(1)>0$ for $V=-\ell$ and no marks.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmJ}(iii)]
+Number the corners of a square $0,1,2,3$, give each edge symmetric exchange rate $c$ and a clockwise extra hop of rate $q>0$, use symmetric exchanges outside that are invariant under reflection in the diagonal through $0$ and $2$, and put one fair contact of rate $1/4$ at $2$. Film A uses ordinary occupations; film B complements only the bit at $0$, so that exchanges at $0$ become pair reactions. In both films fair product measure is stationary, because permutations and the contact preserve it and the extra currents telescope around the loop, and it is the joint law at each instant. In A, complementing all sites and reflecting in the diagonal preserves the process law while fixing site $0$, so the history of site $0$ has the law of its complement and the films have identical stationary single-site path laws at each corresponding site. Take the same detector $\zeta_0+\zeta_1$ in both. In A, starting empty and suppressing writes of a one costs $e^{-t/8}$ and gives zero loss, so $R_A\le1/8$ by preparation independence. In B the loss in gas coordinates is $1-\eta_0+\eta_1$. In $L^2$ of fair product every stationary generator is dissipative; removing the symmetric exchange on edge $01$ leaves a generator preserving fair product, and that exchange plus the loss has scalar blocks $1,1$ and a block with diagonal $c,c+2$ and off-diagonal $-c$. Hence $R_B\ge1+c-\sqrt{1+c^2}$, which is $2-\sqrt2$ at $c=1$.
+\end{proof}
+
+If only single-site histories were provided, the decay rate would be unidentifiable; with the joint local rules provided, both values are certified. Bath correlations matter.
+
+\paragraph{Quoted result for the channel (Theorem~\ref{thmJ}(iv)).}
+In a channel with exchange rates in $[1,2]$, finite drive and contacts, by \cite[v1.0.0, Theorem~10.5(i)--(iv), p.~27]{DMjump}, for total net injection $J_t$ the pressure vanishes at every finite field. The coefficient of $(\mathbb E_{\rm empty}J_t-\mathbb E_{\rm full}J_t)/\sqrt t$ can have any limit-computable degree with computable rates in $\{1,2\}$.
+
+If the resistance averages $r_\pm$ at the two ends exist and $D_\pm=1/r_\pm$, the difference in mean injection divided by $\sqrt t$ tends to $(2/\sqrt\pi)(\sqrt{D_-}+\sqrt{D_+})$. With no extra hops, common reservoir parameter $\rho$ and Bernoulli product start of density $\rho$, $\mathrm{Var}\,J_t/\sqrt t$ tends to $2\rho(1-\rho)$ times that constant. Taking the same resistance average $(1+u)/2$ at both ends gives a computably invertible function of $u\in[0,1]$. The order $\sqrt t$ of the response is certified, but its coefficient need not be computable.
+
+\paragraph{Scope.}
+The proof does not cover bulk asymmetric exclusion with bias on infinitely many bonds, a transient three-dimensional bath, a closed system without contacts, kinetically constrained moves that spread discrepancies, or active phase separation \cite{BerthierBiroli,CatesTailleur}; failure of the capacity estimate or loss of the repair word in those cases proves no hiddenness. Related reservoir approaches include Salez \cite{Salez} and Casini, Frassek and Giardin\`a \cite{CFG}. These are certificates given microscopic laws and a specified preparation; a rate inferred from a finite experimental record has a separate statistical error.

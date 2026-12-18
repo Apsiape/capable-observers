@@ -1,0 +1,44 @@
+\section{Observers who may revise forever}\label{sec:revision}
+
+Theorem~\ref{thmB}(iv) shows that a yield is learned by revision. One extra quantifier changes this. Enumerate all continuing numerical displays of the catalogue by $i=e+1$ for all instruction strings, with a rational value at every tick, a fixed default during silence and the last value kept during work; every proposed learner is included. Decode a value at digit $i$ by the nearest prefix interval of length $i$ of the separated code, with a fixed rule for ties. Let $q_{i,t}$ be the probability that display $i$ at tick $t$ decodes to zero at digit $i$, and
+\[
+ c_i=\1\{q_{i,t}>1/2\ \text{for infinitely many }t\},\qquad L=\sum_{i\ge1}3\cdot4^{-i}c_i .
+\]
+These probabilities are fixed by finite runs, and their definition does not require evaluating $L$.
+
+\begin{proof}[Proof of Theorem~\ref{thmE}(i)]
+If display $d$ converged to $L$ in probability, separation of the code would put its digit $d$ in the correct region with probability tending to one, so $q_{d,t}\to1-c_d$. If $c_d=0$ this forces $q_{d,t}>1/2$ for all large $t$, and if $c_d=1$ it forces $q_{d,t}<1/2$ for all large $t$; both contradict the definition of $c_d$. No repeated trials are used.
+\end{proof}
+
+\paragraph{One upper limit of finite trials.}
+The infinite-occurrence predicate can be removed from the instructions. For $m\ge1$ and $1\le i\le m$ put
+\[
+ u_{i,m}=\sum_{t\ge m}2^{m-1-t}\,(q_{i,t}-1/2)_+ ,
+\]
+which is positive exactly when an above-threshold date at or after $m$ remains, and is at most $1/2$. Let $\varphi(x)=\max(0,\min(2x-1,1,(4-x)/2))$, which equals one on $[1,2]$ and vanishes outside $(1/2,4)$. For $j\ge0$ set
+\begin{equation}\label{eq:Amj}
+ A_{m,j}=\max_{\varnothing\ne J\subseteq\{1,\ldots,m\}}\Big(\sum_{i\in J}3\cdot4^{-i}\Big)\,\varphi\Big(2^j\min_{i\in J}u_{i,m}\Big),
+\end{equation}
+and enumerate the pairs $(m,j)$ once, in increasing order of $m+j$.
+
+\begin{lem}\label{lem:limsup}
+$\limsup A_{m,j}=L$ along this enumeration.
+\end{lem}
+
+\begin{proof}
+For fixed $m$ only finitely many $j$ give a positive term, since there are finitely many positive minima, each surviving finitely many scales. Fix $n$. For all large $m$, every index $i\le n$ with $c_i=0$ has $u_{i,m}=0$, so a positive term omits it; as the code tail after $n$ is at most $4^{-n}$, all such $A_{m,j}$ are at most $L+4^{-n}$. Conversely, fix the finite set of indices $i\le n$ with $c_i=1$. For every sufficiently large $m$ their minimum is positive and at most $1/2$, so for some $j$ its rescaling lies in $[1,2]$ and $A_{m,j}$ is at least their total weight, which is at least $L-4^{-n}$. Each such $m$ gives a distinct stage. The empty case is immediate by nonnegativity. Letting $n\to\infty$ proves the claim. The argument tests the existence of a future hit separately for each digit, so different true digits may have disjoint witness dates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmE}(ii)]
+Each stage is made a finite binary trial with error tending to zero and with no test for equality of probabilities. This uses the uniform physical operation of running display $i$ through tick $t$ from its designated start and reading it, repetition, finite arithmetic, and independent fair bits for the final draw. At stage $s\ge1$, with pair $(m,j)$, truncate the series for $u_{i,m}$ so the omitted weight is below $2^{-s-j-5}$, and estimate every required finite probability to that accuracy by independent repetitions with total failure probability at most $2^{-s-2}$. The positive part and the minimum are $1$-Lipschitz in the maximum norm, and the scaled bump costs a factor at most $2^{j+1}$; the maximum preserves the bound. On good estimates the value error is at most $2\cdot2^{-s-j-5}\cdot2^{j+1}=2^{-s-3}$. Round down to a dyadic of mesh $2^{-s-2}$ and emit a one with that probability using fresh bits. The output probability $\pi_s$ then differs from \eqref{eq:Amj} by less than $2^{-s}$, and $\limsup_s\pi_s=L$ by Lemma~\ref{lem:limsup}. With a biased source and deterministic finite horizons, allow $s(s+2)$ pair attempts for each of the $s+2$ fair bits needed, defaulting on failure; the extra error is at most $(s+2)[1-2p(1-p)]^{s(s+2)}\to0$ for every fixed nondegenerate bias.
+\end{proof}
+
+For a \emph{convergent} sequence of uniformly estimable probabilities a learner can use fresh estimates with vanishing errors and summable risks. The extra quantifier ``again, arbitrarily late'' is what makes the difference.
+
+\begin{proof}[Proof of Theorem~\ref{thmE}(iii)]
+The circuit construction of Section~\ref{sec:circuits} applies to the finite bit tests of part (ii) in the effective gate-source catalogue. Raw-bit use through each specified tick is effectively bounded. If replay includes primitive fair draws, bound their total number over the entire stage, final draw included, by a computable $B_s\ge1$. For each draw allow $sB_s$ fresh pair attempts from one fixed source of bias $p_1$, using a default on failure. The chance of any failure is at most $B_s[1-2p_1(1-p_1)]^{sB_s}\to0$. Before a failure the fair stream has the required law by symmetry, so the finite Boolean tests change their probabilities by $o(1)$. The upper limit of the restored single-wire probabilities is $y_0+(y_1-y_0)L$. A learner for this value would give one for $L$. At stage $s$, estimate by fresh runs the mean of that learner's display at tick $s$, clipped to $[0,1]$, and estimate the two calibration points by finite trials and contraction, with all stage errors tending to zero and summable risks. Convergence in probability of a bounded display implies convergence of its mean, since the mean absolute error is at most any tolerance plus its exceedance probability. Invert the affine map, using a default while the estimated gap is below $1/2$ (the true gap is at least $15/16$), and keep the last completed estimate during work. Almost surely this display converges to $L$, contradicting part (i).
+\end{proof}
+
+\begin{rem}[Degree and the role of the catalogue]\label{rem:L}
+For the ordinary effective catalogue at computable biases, $L\Teq0''$. The threshold at a finite tick is semidecidable, so $c_i=1$ is a $\Pi^0_2$ condition and $L\Tle0''$. Conversely, given an enumeration of a set, compile a deterministic display that shows $0$ for one tick at each new element and $1$ otherwise; these two values decode uniformly at every digit, and for the display's index $i$, found computably from the enumeration, $c_i=1$ exactly when the set is infinite, a $\Pi^0_2$-complete property. The uniform operation of part (ii) has content: a merely set-theoretic listing could place constant displays at even indices according to the bits of $0'''$, so that $L$ computes $0'''$, whereas the upper limit of a computable sequence of finite rational probabilities is computable in $0''$. With only deterministic trials every binary output probability and its upper limit are bits, each learned by a constant.
+\end{rem}

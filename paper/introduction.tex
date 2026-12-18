@@ -1,0 +1,177 @@
+\section{Introduction}\label{intro}
+
+Can a laboratory determine the chance that a lamp will ever flash? A law and a preparation fix that number exactly. An observer must return a finite answer at each requested precision, with a stated chance of error. Even a laboratory able to repeat every finite observation may have no way to tell when it has learned enough.
+
+Seeing a flash settles that run. Seeing darkness for a million ticks leaves two possibilities, a later flash and permanent silence. A certificate for the total probability must control how much late flashing remains possible.
+
+The obstruction comes in three levels. Procedures that can act on their own answers miss a weighted threshold statistic of the catalogue (C). A lottery that preserves their resources and flashes strictly after any date they return defeats every estimate of its flash-time law in total variation (B). With estimates of finite flash probabilities available after a guess, the same lottery also hides its eventual yield $R$, with hit probability at most $Ck^2\,2^{-k}$ for each fixed forecaster at precision $2^{-k}$.
+
+What forces these limits? Consider a reversible ring (A). At each size $m\ge2$, initialized registers distinguish every allowed data word, so every subset of the allowed histories has a simultaneous lamp answer. The lottery adds a specific ability to turn an answer into a later event. An enlarged class has its own hidden yield if its lottery still preserves the enlarged resource law and its procedures retain post-guess estimation. In the independent-source model the calibrated speed and limiting wire probability each recover the yield given the source table. Revision can learn that yield, yet another upper limit escapes revision (D, E).
+
+With effective evolution and detection, a computable start or one inherited finite state with effective conditional future supplies no fixed noncomputable answer. Fresh rows from a selected equilibrium, or an inhabitant's record under a particular stationary law, can supply the halting set (F--H). We ask how often responses are hidden in explicit random hopping chains (I) and which local readings admit certificates in driven gases (J). These are claims about specified experiments. Locality alone guarantees none of the unlimited memory, reliable resets, unbounded waits or fresh stationary samples used here.
+
+\subsection{Access contracts}\label{contracts}
+
+A law fixes the probabilities of finite records for a stated preparation; a deterministic law is included. Observers, inputs, clocks and memories are physical. Each report uses finitely many contacts with finite recorded content and is available after finitely many steps; there is no readout at the end of an infinite computation. A quantity is fixed by the law before any draw.
+
+\begin{defn}[Establishing a number]\label{def:establish}
+A procedure \emph{establishes} a real $x\in[0,1]$ if, on input $k\ge1$ and rational $\alpha\in(0,1/2)$, it halts almost surely and returns a rational $Y$ with $\Pr\{|Y-x|\le2^{-k}\}\ge1-\alpha$. The probability covers the preparation, all noise and the procedure's own randomness, and nonreturn counts as failure. A class of procedures establishes $x$ if one member does. That member may be particular to the law and carry finite advice, but it is one procedure for all $k$. Otherwise $x$ is \emph{hidden} from the class. A continuing display \emph{learns} $x$ by revision if its value converges to $x$ in probability, with no certified last error.
+\end{defn}
+
+One bit is always established by a constant procedure; what Definition~\ref{def:establish} asks is a single procedure for all precisions. For sequences of bits we use the \emph{separated code} $\sum_{i\ge1}3\cdot4^{-i}b_i$. Two codes first differing at $i$ differ by at least $2\cdot4^{-i}$, since the tail after $i$ is at most $4^{-i}$. Hence any number within $4^{-i}/2$ of a code determines its first $i$ bits by finitely many strict comparisons.
+
+\begin{defn}[Premises for the lamp]\label{def:lamp}
+\begin{description}[leftmargin=2.6em,labelwidth=2.1em,labelsep=.5em,align=left]
+\item[(P)] A countable catalogue of finitely specified physical procedures (\emph{controllers}) $e=0,1,2,\ldots$, each taking an input $k\ge1$, is fixed before any question about their performance. It uses the ordinary order of instruction strings with a default for invalid strings, contains every proposed observer and all partial procedures in this interface (which may never return), and is closed under ordinary finite processing of inputs and reports: estimation, search, and switching an output on a returned value, without changing the resource law.
+\item[(L1)] Each fixed controller receives at least an inverse-square share across precisions. One apparatus draws $(e,k)$ with probability
+\[
+ w_{e,k}=2^{-e-1}\,2^{-2\lfloor\log_2k\rfloor-1}\ \ge\ 2^{-e-2}k^{-2},
+\]
+then runs controller $e$ on input $k$ so that the selected branch has the law of the whole procedure, including every resource it uses after a guess, and, if a nonnegative integer $T$ is returned, flashes a lamp for the first time strictly after tick $T$ and in finite time. If nothing is returned the lamp stays dark.
+\item[(L2)] After a guess, a controller can obtain estimates of the finite readings $\Fflash(t)=\Pr\{\text{first flash by }t\}$ at successively requested $t$, with prescribed accuracies and a simultaneous bound on the total risk; on the good event each estimate arrives in finite time. Fresh independent finite trials suffice.
+\end{description}
+\end{defn}
+
+A wrapper is a procedure that calls another procedure, then processes the answer. For the diagonals in C and E reindex all instruction strings by $i=e+1\ge1$, including the default strings. The weights in (L1) come from reading $e$ ones and a zero from fair bits, then the Elias gamma code of $k$. Both codes finish almost surely; there is no infinite loading step.
+
+\begin{table}[!ht]
+\centering\small
+\caption{What a world permits and what follows for one fixed number.}\label{landscape}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.53\linewidth}>{\raggedright\arraybackslash}p{.42\linewidth}@{}}
+\toprule
+What the world permits & What follows\\
+\midrule
+Reversible ring under the ready-state promise & All allowed events are displayed (A)\\
+Indexed procedures that act on answers & A threshold statistic is hidden (C)\\
+Also a lamp lottery with a strictly late first flash & Its flash-time law cannot be measured (B)\\
+Also estimates of finite readings after a guess & Its yield is hidden, quantitatively (B)\\
+Fresh trials for B, plus uniform replay and independent randomization for E & Revision learns the yield but can miss an upper limit (B, E)\\
+Effective control and repeatable tests & The probability table determines what can be established (F)\\
+Access to the selected stationary laws of G and H & Reports of halting degree (G, H)\\
+Paired defects with a finite mean duration & Recovery depends on the mean (I)\\
+Driven exclusion with contacts & Local readings and pressures admit finite certificates (J)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main results}\label{results}
+
+\begin{mainthm}[Finite contact forces nothing]\label{thmA}
+For every $m\ge2$ there is a cellular automaton on an oriented ring of $m$ sites, with one finite local rule of radius one at every site, reversible on all configurations, as follows. Under the ready-state promise (clocks, registers and lamps start at zero; the data word $x\in\{0,1\}^m$ is arbitrary), the complete history is determined by $x$, distinct words give distinct histories, and the complete state repeats after $4m$ steps. At step $m+1$, for every set $A$ of data words, a lamp at the reference site displays $\1_A(x)$. Thus every event, meaning every set of complete histories, including events about distant sites, the record itself or arbitrarily late times, is displayed by a lamp in the same history. With equal prior weights each event has probability $|A|/2^m$, found by a finite count, and posterior probability $0$ or $1$.
+\end{mainthm}
+
+\begin{mainthm}[One lamp defeats every forecaster]\label{thmB}
+Fix a law satisfying (P), a catalogue of procedures closed under wrapping, partial procedures included, and (L1), a lottery over its rows that preserves each branch law and flashes for the first time strictly after any returned date. Let $\tau\in\{1,2,\ldots\}\cup\{\infty\}$ be the lamp's first-flash time, $\Fflash(t)=\Pr(\tau\le t)$, $R=\Pr(\tau<\infty)$, and for $\delta>0$ let $t_\delta$ be the least $t$ with $R-\Fflash(t)\le\delta$.
+\begin{enumerate}[label=(\roman*)]
+\item For every controller $e$ and input $k$, writing $T$ for its returned date,
+ \[w_{e,k}\Pr\nolimits_e\{t_\delta\le T<\infty\mid k\}\le\delta .\]
+\item Write $\mathcal L(\tau)$ for the law of $\tau$ and $d_{\rm TV}(P,Q)=\sup_A|P(A)-Q(A)|$. A TV answer is a finite rational probability table on the finite dates and a separate atom at infinity. For any fixed reporting procedure at the risk input $1/8$, the probability of TV error at most $2^{-k}$ tends to zero.
+\item Assume also (L2). Every fixed forecaster making at most one rational guess per input, possibly partial and with any finite advice for this law, has a date-producing wrapper of index $a$ such that, for all $k$,
+ \[\Pr\{\text{it returns $q$ with }|q-R|\le2^{-k}\}\le(1+12\cdot2^ak^2)\,2^{-k}.\]
+ Almost surely it hits only finitely many precisions, and $R$ is hidden from the class.
+\item If fresh trials estimate $\Fflash$ and each successive estimate completes almost surely, a display estimating $\Fflash$ at increasing dates with vanishing errors and summable risks converges to $R$ almost surely.
+\end{enumerate}
+No computable presentation of the law is assumed.
+\end{mainthm}
+
+\begin{mainthm}[Each premise does work]\label{thmC}
+The three levels of Theorem~\ref{thmB} and its premises separate as follows.
+\begin{enumerate}[label=(\roman*)]
+\item Under (P) alone, let $p_i$ be the probability that procedure $i$ on input $i$ ever gives its yes output. The statistic $D=\sum_{i\ge1}3\cdot4^{-i}\1\{p_i>1/2\}$ is hidden from the class, even with one use of each procedure.
+\item A deterministic laboratory (unbounded deterministic computation, a fixed known start per input and a switch actuated by the answer) satisfies (P). In it every event of a fixed experiment has probability $0$ or $1$ and is established by a constant procedure, while $D$ codes a noncomputable diagonal set.
+\item There is a law satisfying (P) and (L1) in which each experiment carries one internal random bit of bias $\theta$ besides fair bits, and the lamp's yield is exactly $R=3/8$. There (L2) fails, $R$ is established by a constant procedure, and Theorem~\ref{thmB}(ii) still holds.
+\end{enumerate}
+\end{mainthm}
+
+\paragraph{Oracle notation.} For reals and oracles, $x\Tle y$ means that $x$ is computable from $y$, $\oplus$ joins two oracles, and $Z'$ is the halting problem relative to $Z$.
+
+\begin{mainthm}[Hidden yields have physical forms]\label{thmD}
+Let $p$ be a nonempty finite vector of biases in $(0,1)$. Procedures may draw independent bits with these biases and compute. Let $U$ be a universal tape machine which, started blank, carries out the lamp of Theorem~\ref{thmB} with these sources. Write $R(p)$ for its yield and $Z$ for the joined binary digits of the biases.
+\begin{enumerate}[label=(\roman*)]
+\item At every $p$, $R(p)\oplus Z\Teq Z'$ and $R(p)\nTle Z$. Every $Z$-description of the first $n$ bits of $R(p)$ on a universal prefix-free machine has length at least $n-O_p(1)$.
+\item A translation-invariant finite-alphabet rule on $\Z$ with one head, a home marker and independent input bits of biases $p$ moves the marker with $X_t/t\to v(p)=1/(\beta(p)+4R(p))>0$ almost surely, where $\beta(p)\Tle Z$. Thus $v(p)\oplus Z\Teq Z'$, and $v(p)\nTle Z\oplus\omega$ for almost every input sample $\omega$. Every moment of order $1+\epsilon$ of the cycle length is infinite.
+\item Use independent copies of a two-input NAND and a three-input majority gate, with each of the twelve row error probabilities anywhere in $(0,1/128)$. The table is fixed across uses and sizes, faults are fresh conditional on inputs, and layout, constants, transmission and fan-out of sampled bits are reliable. Here $p$ lists the twelve output-one probabilities. Observers have ordinary computation and these sources. One computable sequence of finite circuits, independent of these numbers, has an output wire whose probability $Y_s$ of reading one satisfies $|Y_s-y_0-(y_1-y_0)\Fflash(s)|\le4^{-s}$. Here $\Fflash$ belongs to $U$ run on the twelve gate sources, $y_0,y_1$ are computable from the gate table, and $y_1-y_0\ge15/16$. At every point of the box $Y=\lim_sY_s$ satisfies $Y\oplus Z\Teq Z'$, so no observer using these gates establishes $Y$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Revising forever does not reach an upper limit]\label{thmE}
+Assume (P) for the catalogue of instruction strings, a uniform physical operation that runs display $i$ through tick $t$ from its designated start and reads it, fresh independent trials and independent fair bits. Each display supplies a rational at every tick, retaining its last report with a fixed default before any report. Decode by the nearest length-$i$ prefix interval of the separated code, with fixed ties. Let $q_{i,t}$ be the probability that display $i$ at tick $t$ decodes to zero at digit $i$, $c_i=\1\{q_{i,t}>1/2\text{ for infinitely many }t\}$ and $L=\sum_i3\cdot4^{-i}c_i$.
+\begin{enumerate}[label=(\roman*)]
+\item No display of the class converges to $L$, even in probability.
+\item One computably scheduled sequence of finite binary trials has output probabilities $\pi_s$ with $\limsup_s\pi_s=L$.
+\item Specialize to Theorem~\ref{thmD}(iii). Take $L$ for the effective catalogue of this gate-source world with effectively bounded raw-bit consumption through each finite tick. Under those fault and wiring assumptions, one sequence of finite circuits has output probabilities with upper limit $y_0+(y_1-y_0)L$, and no display learns it.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Repeatable experiments reveal what their records carry]\label{thmF}
+Let $P=(p_i)$ list the probabilities of the binary events of the bounded tests. In (i) use an effective enumeration of operationally specified bounded tests including every bounded truncation of an allowed protocol. Assume ordinary effective control, fair interleaving and independent repetition of any requested test on demand. A name answers $(i,j)$ by a rational within $2^{-j}$ of $p_i$. In (ii) require a nonempty effectively compact class of laws for which exceeding a rational probability on a bounded stopping event is uniformly effectively open. One protocol must succeed with strict majority at each precision for the same target throughout the class.
+\begin{enumerate}[label=(\roman*)]
+\item The established reals are exactly those computed by one oracle algorithm from every name of $P$. In particular, every established real is computable if and only if $P$ is uniformly computable.
+\item The common target $x$ of the strict-majority protocol is computable.
+\item Without any repetition premise, run one protocol for a fixed $x$ on a computable risk schedule $\alpha_k\to0$. Its terminal law $A_k$ satisfies $A_k(E_k)\ge1-\alpha_k$, where $E_k=\{h:|Y(h)-x|\le2^{-k}\}$ and the rational report is decoded uniformly effectively. Let $Q_k$ be uniformly lower semicomputable subprobabilities on the same records. If $\sum_h\min(A_k(h),Q_k(h))\ge c>0$ for all sufficiently large $k$, then $x$ is computable. For every such $Q$ and every $x$, \eqref{eq:overlap} holds independently of the success premise. Explicitly, $Q_k(E_k)\le C_Q\,2^{-K(x\restr k\mid k)}$ for conditional prefix complexity $K$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[A stationary population and a single specimen]\label{thmG}
+There is a homogeneous finite-alphabet nearest-neighbour stochastic rule on parallel rows, each with a marked origin. Each row, on the class reachable from its clean home state, is irreducible, aperiodic and positive recurrent. Use independent update randomness across rows. Require stationarity, a clean reset whenever the home symbol appears, and almost sure eventual home display on each row. These conditions select the product of the row equilibria.
+\begin{enumerate}[label=(\roman*)]
+\item The row equilibrium home probability $\pi_{\rm h}$ has the degree of the halting problem. Each row was reset a finite time ago almost surely, with finite mean time between resets.
+\item $\pi_{\rm h}$ is hidden from an observer of any fixed finite number of stationary rows, observed forever with effective access to their states and transitions.
+\item Sample one fresh stationary row per trial. Use independent symmetric read errors of known rational probability $b<1/2$, independent of the row states. This establishes $\pi_{\rm h}$ within rational $\epsilon>0$ at rational risk $\alpha$ with $N=\lceil1/(4\alpha(1-2b)^2\epsilon^2)\rceil$ rows.
+\item Every moment $\E f(A)$ of the stationary age $A$ is infinite for computable nondecreasing unbounded $f$. At fixed risk one noiseless home-indicator sample per fresh stationary row suffices with $O(4^k)$ rows. For any one uniform observer, $4^{k-o(k)}$ rows are necessary if all counted observations of each row can be simulated from its radius-$R(k)$ window at first contact and effective subsequent randomness, for a computable $R$. With arbitrary almost surely finite inspection, $O(2^k)$ rows suffice and $2^{k-o(k)}$ are necessary. The latter upper bound already holds by monitoring the noiseless home indicator up to its next occurrence. Necessity concerns any cap under which joint success and compliance with the cap have probability bounded below by a fixed positive constant.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[A stationary world can tell its inhabitant the halting set]\label{thmH}
+Let $x_{\mathcal K}=\sum_{e\ge1}3\cdot4^{-e}\1_{\mathcal K}(e)$, where $\mathcal K$ is the halting set. There is a planar lattice with fixed computable markings and one finite-state head moving at most one edge per tick under one finite local rule.
+\begin{enumerate}[label=(\roman*)]
+\item There is a unique stationary law $\pi$ satisfying an explicit return promise. It has detailed balance, is mixing, has finite Shannon entropy for the single-time configuration and assigns full measure to a countable positive-mass class, each configuration carrying $\mathcal K$ up to finitely many errors and each recurring infinitely often.
+\item Conditional on a home date under stationarity, or after waiting from a stationary date for the first home at or after it, the first completed labelled reports $Y_m$ of blocks $m\ge n$ satisfy $|Y_m-x_{\mathcal K}|\le4^{-m}$ simultaneously, except with probability at most $4^{-n}$. The inhabitant establishes $x_{\mathcal K}$ with no fresh samples under the finite report convention of Section~\ref{sec:reports}.
+\item Started at home with blank memory, the rule converges to $\pi$ in every finite window, yet at no finite age, computable schedule or effective stopping rule does it establish $x_{\mathcal K}$.
+\item If bounded-record probabilities are uniformly computable, every real tracked to arbitrary confidence is computable. A low-entropy beginning is neither necessary nor sufficient for this bound. Given the layout, transition law, stationarity and return promise, a reader able to carry out the argument has a finite proof of the reliability bound. No finite success authenticates that promise.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[How common hidden facts are]\label{thmI}
+Call a property \emph{comeagre} if its complement is contained in a countable union of nowhere dense sets. For the chain in (ii)--(iii), $X$ is the observed half-line cell field and $\Gamma$ is the zero-energy transmission exponent per cell.
+\begin{enumerate}[label=(\roman*)]
+\item Under (P), (L2) and fresh private fair bits, where the private precision draw leaves the conditional law of the subsequent forecaster and estimation resources intact for each $k$, every lamp as in (L1) but with arbitrary positive row weights, still preserving branch laws, has a hidden yield. A fixed forecaster hits precision $2^{-k}$ with probability at most $(1+6k^2/v)2^{-k}$, where $v>0$ is the weight of one row determined by the forecaster. Full support is comeagre in the $\ell^1$ simplex of row weights.
+\item At each integer take independent Poisson(1) starts with iid positive integer durations of law $p$, where $p_1>0$ and $M=\sum_d dp_d<\infty$. For the cells \eqref{eq:cells}, $\Gamma=(\log4)e^{-2M}$ almost surely. For any oracle $Z$ uniformly approximating the coordinates of $p$, $\Pr\{\Gamma\not\le_T Z\oplus X\}$ is one if $M\not\le_T Z$ and zero otherwise. In particular take $Z$ empty for computable laws.
+\item The alternative is undecidable even for uniformly indexed exact rational coordinates with $1<M<2$. On the full space of the above laws in the metric $\rho(p,q)=\sum_d d|p_d-q_d|$, hiddenness holds for comeagre $p$ even given all coordinate digits, and has probability zero under the full-support uniform stick-breaking prior. Any finite moment above one suffices for almost sure recovery from $X$ alone.
+\item In the fair random dimer chain the boundary zero-energy weight $W$ is positive and computable relative to the realization almost surely, yet on every sample with $W>0$ and for every promise of probability one, no sound finite certificate is narrower than $W$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[What does not hide, and what still can]\label{thmJ}
+Take the exchange and rotation model of Section~\ref{sec:gases} on $\Z^d$, $d\in\{1,2\}$. Use uniformly computable spatial rate tables with supplied ellipticity and upper bounds, finite lists of extra clocks, and contacts of positive rate with both write probabilities positive. The extra nearest-neighbour hops may be biased. The contact set is finite and nonempty. Use finitely supported computable tables for local readings, occupations, losses and finitely many jump marks. Put $a(t)=t^{-1/2}$ for $d=1$ and $a(t)=1/\log t$ for $d=2$.
+\begin{enumerate}[label=(\roman*)]
+\item One algorithm gives two-sided bounds of any requested width for every local steady reading, for the scaled cumulant generating function of every additive local occupation and jump observable at every computable field, and for the decay rate under every computable local loss table $\ell\ge0$. The decay rate is positive unless $\ell\equiv0$.
+\item The number of distinct labels reaching a fixed box by time $t$, following only exchanges and rotations and including labels initially in the box, has mean $O(ta(t))$ and exceeds $\alpha t$ with probability at most $e^{-Lt}$, for every $\alpha,L>0$ and all large $t$.
+\item Allow a static bit complement at one site, giving pair reactions there. Two circulating films with identical stationary single-site path laws at each corresponding site have loss rates at most $1/8$ and at least $2-\sqrt2$ for the same detector $\zeta_0+\zeta_1$.
+\item \emph{Quoted result for a one-dimensional channel.} By \cite[v1.0.0, Theorem~10.5(i)--(iv), p.~27]{DMjump}, for total net injection $J_t$ the pressure vanishes at every finite field. The coefficient of $(\mathbb E_{\rm empty}J_t-\mathbb E_{\rm full}J_t)/\sqrt t$ can have any limit-computable degree with computable rates in $\{1,2\}$.
+\end{enumerate}
+\end{mainthm}
+
+
+\subsection{Relation to previous results}\label{prior}
+
+\paragraph{Physical Church--Turing theses.}
+Gandy \cite{Gandy} formulates principles for mechanisms using hereditarily finite states, bounded complexity, unique reassembly and local causality. Arrighi and Dowek \cite{ArrighiDowek} develop a quantum version from homogeneity, bounded information density and propagation. Deutsch \cite[principle (1.2)]{Deutsch} asks for perfect simulation of finitely realizable systems by a universal machine operating by finite means. Piccinini \cite{Piccinini} separates broad claims about processes from a modest thesis about what finite observers can use, and Copeland and Shagrir \cite{CopelandShagrir} distinguish physical computability theses and the role of simulation. Braverman, Rojas and Schneider \cite{BRS} study a space-bounded thesis and noisy bounded-memory dynamics; here memory and travel grow freely. P\'erez Castillo \cite{PerezCastillo} assumes a bridge from experiments to algorithms, and Theorem~\ref{thmF} identifies conditions under which that bridge holds for the stated outputs. Geroch and Hartle \cite{GerochHartle} ask whether a theory yields algorithmic predictions, a different question from what an observer can reliably extract.
+
+\paragraph{Diagonal arguments and embedded observers.}
+Theorems~\ref{thmB} and~\ref{thmC} belong to a diagonal tradition. Ord and Kieu \cite{OrdKieuDiag} isolate the encoding, self-application and closure conditions of diagonal arguments beyond Turing computation. Breuer \cite{Breuer} uses a proper-inclusion assumption under which distinct total states look alike on the apparatus; the ring of Theorem~\ref{thmA} removes that degeneracy on its promised readout slice. Wolpert \cite[Proposition~1(ii)]{Wolpert} gives, for each inference device, a binary function it cannot infer; later work treats stochastic accuracy \cite[Definition~6]{Wolpert2017} and limits of simulation \cite{WolpertSelfSim}. Demski and Garrabrant \cite{DemskiGarrabrant} frame the difficulty of modelling an environment that contains the modeller, Leike and Hutter \cite{LeikeHutter} classify the computability of ideal induction and decision rules, and Wani et al.\ \cite{Wani} embed a deterministic bounded-time predictor in a protocol that actuates a contrary pointer by self-reference. Reflective oracles may randomize at equality \cite[p.~2]{FTC}. The self-negating half-threshold machine in \cite[Example~3]{LTF} forces a fair split. See also \cite[Definition~2 and discussion, Corollary~7]{LTF} for residual mass and halting power. Farhat and Didehvar \cite{FarhatDidehvar} analyse postselection on halting. Theorem~\ref{thmC}(i) instead decodes a sharply defined digit even at equality, and Theorem~\ref{thmB} counts actual finite flashes without reallocating silence. The idea of making a predictor drive its own counterexperiment is established.
+
+\paragraph{Halting probabilities.}
+The classical precedent for a hidden total probability is Chaitin's halting probability \cite{Chaitin}; see Barmpalias \cite{Barmpalias} and, for relativization, Downey, Hirschfeldt, Miller and Nies \cite{DHMN}, with initial-segment characterizations of randomness notions in \cite{InitialSeg}. In Theorem~\ref{thmD}(i) the yield is left-c.e.\ (the limit of an increasing rational sequence computable relative to $Z$) and Martin-L\"of random relative to $Z$, so it is an $\Omega$ number relative to $Z$ by \cite[Theorems~4.2--4.3]{DHMN}, pointwise in $p$. Ord and Kieu \cite{OrdKieu} show how a biased coin carries oracle information, with the dyadic caveat; Kjos-Hanssen \cite{KjosHanssen} studies recovery of a Bernoulli parameter, and Beggs, Costa and Tucker \cite{BCT} analyse experiments governed by algorithms. Andreev \cite{Andreev} studies a closely related tail cutoff of the universal a priori distribution. If the forecaster's output masses are uniformly lower semicomputable in $Z$ and $K^Z(R\restr k)\ge k-O(1)$, as in D(i), the coding theorem gives an alternative $O(k^2\,2^{-k})$ upper bound (Remark~\ref{rem:coding}). \emph{We claim no priority for diagonalization, for universal halting probabilities, or for reliable computation.} The contribution of Theorems~\ref{thmA}--\ref{thmE} is in the physical premises and their combination with the constructions: a direct proof by mass inclusion for the actual procedures, with an explicit constant and partial forecasters, which needs no computable law; the separation of three levels with boundary examples; and the hidden speed and open-box circuit.
+
+\paragraph{Uncomputable physical numbers.}
+Moore \cite{Moore1990} discusses unpredictability and undecidability in dynamics. Cubitt, P\'erez-Garc\'{\i}a and Wolf \cite{CPW} and Shiraishi and Matsumoto \cite{ShiraishiMatsumoto} give spectral-gap and relaxation decision problems, Bausch, Cubitt and Watson \cite{BCW} treat phase diagrams with positive-measure parameter sets, and Purcell, Li and Cubitt \cite{PurcellLiCubitt} place a single phase transition at $\Omega$. Sandhu \cite{Sandhu} gives a family with undecidable Gibbs uniqueness at fixed temperature and a uniformly computable selected plus phase, whereas Theorem~\ref{thmH} asks what an inhabitant can learn under one selected stationary law. A single physically defined uncomputable real is therefore already in the literature. A decision problem over a family, a single exceptional parameter and a hidden scalar at every fixed parameter are different results; Theorem~\ref{thmD} concerns the last. Related deposits of ours treat a hidden local spectral weight \cite[v1.0.0, abstract]{DMspectrum}, where jumps of convex response can hide \cite[v1.0.0, abstract]{DMjump}, a magnet with noncomputable ordering temperature \cite[v1.0.0, abstract]{DMmagnet} and decay rates made computable by a local cost \cite[v1.0.0, abstract]{DMrates}.
+
+\paragraph{Constructions.}
+The closest antecedent of the walker is G\'acs's construction of a computable distribution with a finite noncomputable mean and a computable countable chain with noncomputable equilibrium.\footnote{\label{fn:gacs}P. G\'acs, A constructive law of large numbers with application to countable Markov chains, manuscript, Examples~2.3 and~5.2. \href{https://cs-web.bu.edu/faculty/gacs/papers/constr-prob.pdf}{cs-web.bu.edu/faculty/gacs/papers/constr-prob.pdf}.} Kaminski, Katoen and Matheja \cite{KKM} use geometric sampling with compensating exponential weights in reductions for expectations. The sample-relative statements follow the null-cone theorem of Sacks \cite{Sacks} with the precursor of de Leeuw, Moore, Shannon and Shapiro \cite{dLMSS}; see Brattka, Gherardi and H\"olzl \cite[Theorems~14.10--14.11]{BGH}. Jeandel \cite{Jeandel} and Kopra \cite{Kopra} treat other notions of speed, the maximal speed of one-tape machines and Lyapunov exponents of reversible automata. Hellouin de Menibus and Sablik \cite[Section~5.4 and Theorem~3]{HdMS} use an initial density as oracle information in local dynamics. For circuits, von Neumann \cite{vonNeumann}, Evans and Schulman \cite{NoisyFormulas} and Shutty, Wootters and Hayden \cite{SWH} cover reliable formulas, amplification and asymmetric noise; G\'acs \cite{GacsReliable} treats much stronger ongoing faults; Gra\c{c}a and Zhong \cite{GracaZhong} give robust noncomputability, and Braverman, Grigo and Rojas \cite{BGR} settings where noise restores predictability. The step specific to Theorem~\ref{thmD}(iii) is to keep two table-computable calibration values and recover the yield by an affine inversion of one limiting wire throughout an open box of independent gate errors. For upper limits the hierarchy is classical: Zheng and Weihrauch \cite{ZhengWeihrauch}; Downey, Jockusch and Schupp \cite[Corollary~5.4]{DJS} realize left-$\Pi^0_2$ reals as upper densities of computable sets; Bienvenu, Desfontaines and Shen \cite[Theorem~4.1(c)]{BDS} show that for an optimal plain machine, the fractions of inputs of length at most $n$ on which it halts have only limit points random relative to $0'$. Remark~\ref{rem:L} recovers the effective hierarchy. Theorem~\ref{thmE} adds the conversion to finite trials by sampling alone and its noisy restoration.
+
+Credits for Theorems~\ref{thmF}--\ref{thmJ}, including the oracle, relaxation, typicality and transport literature, are given where the results are proved (Sections~\ref{sec:nature}--\ref{sec:gases}).
+
+\paragraph{Reading guide.}
+Section~\ref{sec:ring} proves Theorem~\ref{thmA}. Section~\ref{sec:lamp} contains the lamp and the three levels (Theorems~\ref{thmB} and~\ref{thmC}); it needs only Definition~\ref{def:lamp}. Section~\ref{sec:forms} builds the walker and the circuits, and Section~\ref{sec:revision} treats revision. Sections~\ref{sec:nature} and~\ref{sec:inhabitant} ask when nature reveals a hidden number and can be read independently of Sections~\ref{sec:forms}--\ref{sec:revision}. Section~\ref{sec:typical} asks how common hidden facts are, and Section~\ref{sec:gases} gives the contrast with driven gases. Readers interested only in the physics can read the theorem statements, Sections~\ref{sec:lamp} and~\ref{sec:nature}, and the discussion.
